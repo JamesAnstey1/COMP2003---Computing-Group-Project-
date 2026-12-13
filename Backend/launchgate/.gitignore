@@ -1,0 +1,11 @@
+# Ignore Python bytecode cache folders
+__pycache__/
+*.py[cod]
+
+# Ignore local environment overrides
+.env
+
+# Ignore generated SQLite database file (and journal/WAL files)
+data/*.db
+data/*.db-wal
+data/*.db-shm

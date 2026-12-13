@@ -1,0 +1,11 @@
+# Web framework for building the REST API and auto-generating /docs
+fastapi==0.115.6
+
+# ASGI web server that runs the FastAPI application
+uvicorn[standard]==0.34.0
+
+# ORM (Object-Relational Mapper) to define DB tables as Python classes and run queries
+sqlalchemy==2.0.36
+
+# Library to read sheets and rows from the sample .xlsx Excel workbooks
+openpyxl==3.1.5

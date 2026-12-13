@@ -1,0 +1,14 @@
+# Single-container Docker Compose setup using SQLite
+services:
+  backend:
+    build: .
+    container_name: launchgate-backend
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/launchgate.db}
+      DATA_FILE_V1: ${DATA_FILE_V1:-/app/data/LaunchGate_Sample_Database_v1.xlsx}
+      DATA_FILE_V2: ${DATA_FILE_V2:-/app/data/LaunchGate_Hierarchy_Permissions_v2.xlsx}
+    ports:
+      - "8000:8000"
