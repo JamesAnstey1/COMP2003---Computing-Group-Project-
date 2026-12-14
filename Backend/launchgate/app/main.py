@@ -81,6 +81,38 @@ def health():
 def list_products(db: Session = Depends(get_db)):
     return db.query(Product).order_by(Product.product_id).all()
 
+@app.get("/products/dashboard") #returns product data need for display on dashboard page
+def get_products_dashboard(db: Session = Depends(get_db)):
+    products = db.query(Product).order_by(Product.product_id).all()
+    gate_rows = db.query(Gate).order_by(Gate.gate.asc()).all()
+
+    # Group gates by product_id
+    gates_by_product = {}
+    for g in gate_rows:
+        gates_by_product.setdefault(g.product_id, []).append(g) #creates lookup dictionary of products with the gates they've been in
+
+    dashboard_rows = []
+    for p in products:
+        p_gates = gates_by_product.get(p.product_id, []) #grabs gates belonging to the product
+
+        # Find the next unapproved/pending gate (adjust status strings if needed)
+        pending_gates = [
+            g for g in p_gates
+            if (g.gate_status or "").lower() not in {"approved", "passed", "complete", "completed"} # if a product is in a gate that hasnt been approved yet
+        ]
+        next_gate_obj = pending_gates[0] if pending_gates else None #
+
+        dashboard_rows.append({
+            "id": p.product_id,
+            "product": p.name,
+            "phase": p.current_phase,
+            "next_gate": f"Gate {next_gate_obj.gate}" if next_gate_obj else "Complete", #Show next gate unless the product has finished all gates
+            "release": str(p.planned_release_date) if p.planned_release_date else None,
+            "status": p.status,
+        })
+
+    return dashboard_rows    
+
 
 @app.get("/products/{product_id}")
 def get_product(product_id: str, db: Session = Depends(get_db)):
