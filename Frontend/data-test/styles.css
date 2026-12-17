@@ -1,0 +1,248 @@
+/* styles.css
+   The look of the data test page. Same style as the LaunchGate mock-ups:
+   black and white with a red accent, and statuses shown with a shape as well as a colour. */
+
+
+/* ---------- Colours (light and dark mode) ---------- */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f0f10);
+  --ink: light-dark(#111111, #f1f1f1);
+  --muted: light-dark(#5f5f5f, #a3a3a3);
+  --line: light-dark(#e3e3e3, #2b2b2e);
+  --soft: light-dark(#f6f6f5, #18181a);
+  --link: light-dark(#0b57d0, #8ab4f8);
+  --accent: #e4002b;
+  --green: light-dark(#17783a, #55c785);
+  --amber: light-dark(#975a00, #f2b54a);
+  --red: light-dark(#c8102e, #ff6f80);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+
+/* ---------- Page ---------- */
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Archivo, system-ui, sans-serif;
+}
+
+/* Everything below the header shares the same side padding */
+.nav, .source, main { padding-inline: max(3vw, 16px); }
+
+main { padding-bottom: 64px; }
+
+a { color: var(--link); text-underline-offset: 2px; }
+
+a:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Header ---------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px max(3vw, 16px);
+  background: #111;
+  color: #fff;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand b { display: block; font-size: 16px; font-stretch: 112%; line-height: 1.15; }
+.brand small { color: #b5b5b5; font-size: 12.5px; }
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.who { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d0d0d0; }
+.who select { background: #fff; color: #111; border-color: #fff; max-width: min(380px, 70vw); }
+
+
+/* ---------- Menu ---------- */
+
+.nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+}
+
+.nav a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.nav a:hover { border-color: var(--ink); }
+.nav a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+
+/* "Data: live from ..." line */
+.source { font-size: 13px; color: var(--muted); padding-top: 12px; margin: 0; }
+
+
+/* ---------- Headings and text ---------- */
+
+h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.1;
+  text-wrap: balance;
+  border-top: 4px solid var(--ink);
+  padding-top: 12px;
+  margin: 18px 0 6px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 750;
+  border-top: 2px solid var(--ink);
+  padding-top: 8px;
+  margin: 34px 0 10px;
+}
+
+p { margin: 4px 0; }
+.small { font-size: 13.5px; }
+p.small, .mut, i { color: var(--muted); }
+
+code { font-size: 13px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+
+select {
+  font: inherit;
+  font-size: 15px;
+  min-height: 38px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: 100%;
+}
+label { font-weight: 600; }
+
+
+/* ---------- Tables ---------- */
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 8px 0 4px;
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+
+th {
+  background: var(--soft);
+  color: var(--muted);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--soft); }
+
+/* Numbers line up on the right; dates and IDs stay on one line */
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.d, td a { white-space: nowrap; }
+
+
+/* ---------- Label / value lists ---------- */
+
+.k {
+  display: grid;
+  grid-template-columns: minmax(0, 14em) minmax(0, 1fr);
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.k dt, .k dd { margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.k dt { background: var(--soft); color: var(--muted); font-weight: 600; font-size: 14px; }
+.k dt:nth-last-of-type(1), .k dd:last-child { border-bottom: 0; }
+
+
+/* ---------- Messages and results ---------- */
+
+/* Notes like "Hidden for Engineer" */
+.box {
+  border-left: 4px solid var(--accent);
+  background: var(--soft);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 12px 0;
+}
+
+.ok { color: var(--green); font-weight: 700; }
+.bad { color: var(--red); font-weight: 700; }
+
+
+/* ---------- Status badges: ■ Red  ▲ Amber  ● Green  – n/a ---------- */
+
+.R, .A, .G, .N { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.R::before, .A::before, .G::before, .N::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+}
+.G { color: var(--green); }
+.G::before { border-radius: 50%; }
+.A { color: var(--amber); }
+.A::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 13px; height: 12px; }
+.R { color: var(--red); }
+.R::before { border-radius: 2px; }
+.N { color: var(--muted); }
+.N::before { height: 3px; border-radius: 2px; }
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  /* Tables scroll sideways instead of squashing the columns */
+  table { font-size: 13px; width: max-content; min-width: 100%; }
+  td { max-width: 16em; }
+  th, td { padding: 7px 8px; }
+  .k { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); }
+  .who { width: 100%; }
+  .who select { flex: 1; max-width: none; }
+}

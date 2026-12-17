@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchGate data test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo">LG</span>
+    <div><b>LaunchGate</b><small>Data test · live API</small></div>
+  </div>
+  <label class="who">View as <select id="who"></select></label>
+</header>
+
+<nav class="nav" id="nav" aria-label="Pages"></nav>
+<p class="source"><span id="src">Loading data from the API…</span> Every ID is a link.</p>
+
+<main id="v"></main>
+
+<!-- Test expectations, then the API loader (which loads the other scripts) -->
+<script src="fixtures.js"></script>
+<script src="api.js"></script>
+</body>
+</html>
